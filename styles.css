@@ -19,6 +19,8 @@
 html, body {
   margin: 0;
   padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
   background: var(--bg);
   color: var(--text);
   font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
@@ -110,10 +112,11 @@ button, input, select, textarea { font: inherit; }
   }
 }
 .hero-inner {
-  position: relative; max-width: 1200px; margin: 0 auto; padding: 48px 16px 44px;
-  display: grid; grid-template-columns: 1.35fr 0.9fr; gap: 28px; align-items: center;
+  position: relative; width: 100%; max-width: 1200px; margin: 0 auto; padding: 48px 16px 44px;
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr); gap: 28px; align-items: center;
 }
-@media (max-width: 860px) { .hero-inner { grid-template-columns: 1fr; padding: 32px 16px 30px; } }
+.hero-inner > * { min-width: 0; max-width: 100%; }
+@media (max-width: 860px) { .hero-inner { grid-template-columns: minmax(0, 1fr); padding: 26px 14px 28px; gap: 20px; } }
 .hero-kicker {
   display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
   background: rgba(236, 205, 128, 0.14); border: 1px solid rgba(236, 205, 128, 0.45);
@@ -123,16 +126,25 @@ button, input, select, textarea { font: inherit; }
 .hero h1 em { font-style: normal; color: var(--gold-400); }
 .hero-desc { margin: 0 0 22px; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.84); }
 .hero-search {
-  display: flex; gap: 8px; background: rgba(255,255,255,0.1);
+  display: flex; gap: 6px; width: 100%; max-width: 100%; background: rgba(255,255,255,0.1);
   padding: 6px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.18); margin-bottom: 16px;
 }
 .hero-search input {
-  flex: 1; min-width: 0; height: 44px; border-radius: 10px; border: none;
-  background: #fff; color: var(--text); padding: 0 14px; font-size: 14px;
+  flex: 1; min-width: 0; width: 100%; height: 44px; border-radius: 10px; border: none;
+  background: #fff; color: var(--text); padding: 0 12px; font-size: 14px;
 }
 .hero-search button {
-  height: 44px; padding: 0 20px; border-radius: 10px; border: none;
-  background: var(--gold-400); color: var(--navy-950); font-weight: 800; cursor: pointer; white-space: nowrap;
+  flex-shrink: 0; height: 44px; padding: 0 16px; border-radius: 10px; border: none;
+  background: var(--gold-400); color: var(--navy-950); font-weight: 800; font-size: 13.5px; cursor: pointer; white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .hero-desc { font-size: 14px; }
+  .hero-search input { height: 40px; font-size: 13px; padding: 0 10px; }
+  .hero-search button { height: 40px; padding: 0 12px; font-size: 13px; }
+  .cta-btn { min-height: 40px; padding: 0 12px; font-size: 13px; }
+  .hero-card { padding: 16px; }
+  .hero-card h3 { font-size: 17px; }
+  .hero-card-tel { padding: 11px 14px; font-size: 14.5px; }
 }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 8px; }
 .cta-btn {
