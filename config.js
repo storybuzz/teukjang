@@ -1,8 +1,6 @@
-// 특장차성지 Supabase 연동 설정
-// Supabase 프로젝트 생성 후 Project URL과 Anon Public Key를 입력합니다.
 window.TEUKJANG_CONFIG = {
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: "",
+  SUPABASE_URL: "https://crwsfzinogojqcbkkrev.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_he83v1S-Sp1bxkAaKBZy8Q_xF9NwkSj",
   SITE_NAME: "특장차성지",
   PHONE: "010-3966-7321",
   PHONE_RAW: "01039667321",
