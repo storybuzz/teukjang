@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>관리자 페이지 | 특장차성지</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .admin-wrap { max-width: 980px; margin: 0 auto; padding: 26px 16px 80px; }
+  .login-box { max-width: 420px; margin: 40px auto; background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 26px; box-shadow: var(--shadow-sm); }
+  .login-box h1 { margin: 0 0 8px; font-size: 22px; }
+  .login-box p { margin: 0 0 18px; font-size: 13.5px; color: var(--muted); }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+  .field input, .field select, .field textarea { width: 100%; min-height: 42px; border-radius: 10px; border: 1px solid var(--border); padding: 8px 12px; font-size: 14px; }
+  .f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 560px) { .f2 { grid-template-columns: 1fr; } }
+  .btn-main { width: 100%; min-height: 46px; border-radius: 12px; border: none; background: var(--navy-900); color: var(--gold-400); font-size: 15px; font-weight: 800; cursor: pointer; }
+  .admin-panel { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 22px; margin-bottom: 22px; box-shadow: var(--shadow-sm); }
+  .admin-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 10px; }
+  .thumb-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .thumb-row img { width: 84px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+  .v-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); }
+  .v-row-info { min-width: 0; }
+  .v-row-title { font-weight: 800; font-size: 15px; }
+  .v-row-sub { font-size: 13px; color: var(--muted); }
+  .v-row-btns { display: flex; gap: 6px; flex-shrink: 0; }
+  .v-row-btns button { min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border); background: #f8fafc; font-weight: 700; font-size: 12.5px; cursor: pointer; }
+  .v-row-btns button.del { color: var(--danger); }
+  .msg { margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--navy-800); }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <div class="brand-mark">특</div>
+      <div class="brand-name">특장차<span>성지</span> 관리자</div>
+    </a>
+    <div class="top-actions">
+      <a class="btn-top" href="index.html">홈페이지 보기</a>
+      <button class="btn-top gold" id="logoutBtn" style="display:none;" type="button">로그아웃</button>
+    </div>
+  </div>
+</header>
+
+<main class="admin-wrap">
+  <div id="setupWarn" class="admin-panel" style="display:none;">
+    <h3>데이터베이스 연결 준비 중입니다</h3>
+    <p style="font-size:14px;color:var(--muted);">Supabase 프로젝트 URL과 키가 `config.js`에 연결되면 여기서 바로 로그인하고 매물을 올리실 수 있습니다.</p>
+  </div>
+
+  <div id="loginView" class="login-box" style="display:none;">
+    <h1>관리자 로그인</h1>
+    <p>특장차성지 관리자 계정(이메일·비밀번호)으로 로그인하세요.</p>
+    <form id="loginForm">
+      <div class="field"><label>아이디 (이메일)</label><input type="email" id="loginEmail" required placeholder="admin@example.com"></div>
+      <div class="field"><label>비밀번호</label><input type="password" id="loginPw" required placeholder="비밀번호 입력"></div>
+      <button class="btn-main" type="submit">로그인</button>
+      <div id="loginMsg" class="msg"></div>
+    </form>
+  </div>
+
+  <div id="dashView" style="display:none;">
+    <section class="admin-panel">
+      <div class="admin-head">
+        <h2 id="formTitle" style="margin:0;font-size:19px;">새 매물 등록</h2>
+        <button class="btn-reset" type="button" id="cancelEditBtn" style="display:none;padding:6px 12px;border-radius:8px;border:1px solid var(--border);">새 등록으로</button>
+      </div>
+      <form id="vehicleForm">
+        <input type="hidden" id="editId">
+        <div class="field">
+          <label>차량 사진 여러 장 선택 가능</label>
+          <input type="file" id="photoFiles" accept="image/*" multiple>
+          <div id="photoPreviewRow" class="thumb-row"></div>
+        </div>
+        <div class="field"><label>차량명 *</label><input type="text" id="fTitle" required placeholder="예: 현대 메가트럭 5톤 카고크레인 수산736"></div>
+        <div class="f2">
+          <div class="field">
+            <label>차종</label>
+            <select id="fCategory">
+              <option>카고크레인</option><option>집게차</option><option>살수차</option><option>바가지차</option>
+              <option>윙바디</option><option>냉동탑차</option><option>카고트럭</option><option>덤프트럭</option>
+              <option>셀프로더</option><option>탱크로리</option><option>기타 특장차</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>톤수</label>
+            <select id="fTonnage">
+              <option>1~1.2톤</option><option>2.5톤</option><option>3.5~4톤</option>
+              <option selected>4.5~9톤</option><option>9.5톤~13톤</option><option>14톤 이상</option>
+            </select>
+          </div>
+        </div>
+        <div class="f2">
+          <div class="field"><label>연식 (년형)</label><input type="number" id="fYear" value="2020"></div>
+          <div class="field"><label>주행거리 (km)</label><input type="number" id="fMileage" value="120000"></div>
+        </div>
+        <div class="f2">
+          <div class="field"><label>가격 (만원)</label><input type="number" id="fPrice" value="5500"></div>
+          <div class="field"><label>변속기</label><select id="fTrans"><option value="수동">수동</option><option value="자동">자동</option></select></div>
+        </div>
+        <div class="f2">
+          <div class="field"><label>차량 위치</label><input type="text" id="fRegion" value="경기 화성"></div>
+          <div class="field"><label>판매 상태</label><select id="fStatus"><option value="판매중">판매중</option><option value="판매완료">판매완료</option></select></div>
+        </div>
+        <div class="field"><label>특장 제원 · 상세 설명</label><textarea id="fSpec" rows="3" placeholder="예: 6단 크레인, 탑시트, 무사고, 하부 부식 없음, 할부 가능"></textarea></div>
+        <button class="btn-main" type="submit" id="saveBtn">매물 등록하기</button>
+        <div id="saveMsg" class="msg"></div>
+      </form>
+    </section>
+
+    <section class="admin-panel">
+      <h2 style="margin:0 0 12px;font-size:19px;">등록된 매물 목록</h2>
+      <div id="adminList">불러오는 중...</div>
+    </section>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+const cfg = window.TEUKJANG_CONFIG || {};
+const sb = (cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY && window.supabase)
+  ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY) : null;
+
+let existingPhotos = [];
+
+async function checkSession() {
+  if (!sb) {
+    document.getElementById("setupWarn").style.display = "block";
+    return;
+  }
+  const { data } = await sb.auth.getSession();
+  const logged = !!(data && data.session);
+  document.getElementById("loginView").style.display = logged ? "none" : "block";
+  document.getElementById("dashView").style.display = logged ? "block" : "none";
+  document.getElementById("logoutBtn").style.display = logged ? "inline-flex" : "none";
+  if (logged) loadAdminList();
+}
+
+document.getElementById("loginForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById("loginMsg");
+  msg.textContent = "로그인 중...";
+  const { error } = await sb.auth.signInWithPassword({
+    email: document.getElementById("loginEmail").value.trim(),
+    password: document.getElementById("loginPw").value
+  });
+  if (error) { msg.textContent = "로그인 실패: 아이디 또는 비밀번호를 확인해 주세요."; return; }
+  msg.textContent = "";
+  checkSession();
+};
+
+document.getElementById("logoutBtn").onclick = async () => {
+  await sb.auth.signOut();
+  checkSession();
+};
+
+document.getElementById("photoFiles").onchange = (e) => {
+  const row = document.getElementById("photoPreviewRow");
+  row.innerHTML = "";
+  Array.from(e.target.files || []).forEach(file => {
+    const img = document.createElement("img");
+    img.src = URL.createObjectURL(file);
+    row.appendChild(img);
+  });
+};
+
+async function uploadSelectedPhotos() {
+  const files = Array.from(document.getElementById("photoFiles").files || []);
+  const urls = [...existingPhotos];
+  for (const file of files) {
+    const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+    const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+    const { error } = await sb.storage.from("vehicle-photos").upload(path, file, { upsert: false });
+    if (!error) {
+      const { data } = sb.storage.from("vehicle-photos").getPublicUrl(path);
+      if (data && data.publicUrl) urls.push(data.publicUrl);
+    }
+  }
+  return urls;
+}
+
+document.getElementById("vehicleForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const saveMsg = document.getElementById("saveMsg");
+  const btn = document.getElementById("saveBtn");
+  btn.disabled = true;
+  saveMsg.textContent = "사진 업로드 및 저장 중...";
+  const photos = await uploadSelectedPhotos();
+  const editId = document.getElementById("editId").value;
+  const payload = {
+    title: document.getElementById("fTitle").value.trim(),
+    category: document.getElementById("fCategory").value,
+    tonnage: document.getElementById("fTonnage").value,
+    year: Number(document.getElementById("fYear").value),
+    mileage: Number(document.getElementById("fMileage").value),
+    price: Number(document.getElementById("fPrice").value),
+    transmission: document.getElementById("fTrans").value,
+    region: document.getElementById("fRegion").value.trim(),
+    status: document.getElementById("fStatus").value,
+    spec: document.getElementById("fSpec").value.trim(),
+    photos
+  };
+  let err;
+  if (editId) {
+    ({ error: err } = await sb.from("vehicles").update(payload).eq("id", editId));
+  } else {
+    payload.code = String(Math.floor(1000 + Math.random() * 9000));
+    ({ error: err } = await sb.from("vehicles").insert(payload));
+  }
+  btn.disabled = false;
+  if (err) { saveMsg.textContent = "저장 오류: " + err.message; return; }
+  saveMsg.textContent = "저장 완료! 홈페이지에 바로 반영됐습니다.";
+  resetForm();
+  loadAdminList();
+};
+
+function resetForm() {
+  document.getElementById("editId").value = "";
+  document.getElementById("vehicleForm").reset();
+  document.getElementById("fRegion").value = "경기 화성";
+  document.getElementById("photoPreviewRow").innerHTML = "";
+  document.getElementById("formTitle").textContent = "새 매물 등록";
+  document.getElementById("saveBtn").textContent = "매물 등록하기";
+  document.getElementById("cancelEditBtn").style.display = "none";
+  existingPhotos = [];
+}
+document.getElementById("cancelEditBtn").onclick = resetForm;
+
+async function loadAdminList() {
+  const { data } = await sb.from("vehicles").select("*").order("id", { ascending: false });
+  const box = document.getElementById("adminList");
+  if (!data || !data.length) { box.innerHTML = "<p style='color:var(--muted);'>아직 등록된 매물이 없습니다.</p>"; return; }
+  box.innerHTML = data.map(v => `
+    <div class="v-row">
+      <div class="v-row-info">
+        <div class="v-row-title">[${v.status}] ${v.title}</div>
+        <div class="v-row-sub">매물번호 ${v.code} · ${v.category} · ${Number(v.price).toLocaleString("ko-KR")}만원</div>
+      </div>
+      <div class="v-row-btns">
+        <button type="button" onclick='startEdit(${JSON.stringify(v)})'>수정</button>
+        <button class="del" type="button" onclick="delVehicle(${v.id})">삭제</button>
+      </div>
+    </div>`).join("");
+}
+
+function startEdit(v) {
+  document.getElementById("editId").value = v.id;
+  document.getElementById("fTitle").value = v.title;
+  document.getElementById("fCategory").value = v.category;
+  document.getElementById("fTonnage").value = v.tonnage;
+  document.getElementById("fYear").value = v.year;
+  document.getElementById("fMileage").value = v.mileage;
+  document.getElementById("fPrice").value = v.price;
+  document.getElementById("fTrans").value = v.transmission;
+  document.getElementById("fRegion").value = v.region;
+  document.getElementById("fStatus").value = v.status;
+  document.getElementById("fSpec").value = v.spec || "";
+  existingPhotos = Array.isArray(v.photos) ? v.photos : [];
+  document.getElementById("photoPreviewRow").innerHTML = existingPhotos.map(p => `<img src="${p}">`).join("");
+  document.getElementById("formTitle").textContent = "매물 수정 중";
+  document.getElementById("saveBtn").textContent = "수정 내용 저장";
+  document.getElementById("cancelEditBtn").style.display = "inline-block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function delVehicle(id) {
+  await sb.from("vehicles").delete().eq("id", id);
+  loadAdminList();
+}
+
+checkSession();
+</script>
+</body>
+</html>
