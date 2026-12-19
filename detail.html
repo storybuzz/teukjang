@@ -4,23 +4,55 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>차량 상세 정보 | 특장차성지</title>
-<link rel="stylesheet" href="styles.css?v=6">
+<meta name="description" content="특장차성지 실매물 상세 정보 — 차종·톤수·연식·주행거리·가격·특장 제원을 확인하고 전화·카톡·문자로 바로 문의하세요. 010-3966-7321">
+<meta name="theme-color" content="#0c1d30">
+<link rel="canonical" href="https://xn--oj4b11jixbmzdd5l.kr/detail.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="특장차성지">
+<meta property="og:title" content="차량 상세 정보 | 특장차성지">
+<meta property="og:description" content="특장차성지 실매물 상세 정보 — 차종·톤수·연식·주행거리·가격·특장 제원을 확인하고 전화·카톡으로 바로 문의하세요. 010-3966-7321">
+<meta property="og:url" content="https://xn--oj4b11jixbmzdd5l.kr/detail.html">
+<meta property="og:image" content="https://xn--oj4b11jixbmzdd5l.kr/assets/hero-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="차량 상세 정보 | 특장차성지">
+<meta name="twitter:description" content="특장차성지 실매물 상세 정보 — 차종·톤수·연식·주행거리·가격·특장 제원을 확인하고 전화·카톡으로 바로 문의하세요. 010-3966-7321">
+<meta name="twitter:image" content="https://xn--oj4b11jixbmzdd5l.kr/assets/hero-og.jpg">
+<link rel="stylesheet" href="styles.css?v=7">
 <style>
   .detail-wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 96px; }
   .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--navy-800); margin-bottom: 16px; }
   .detail-grid { display: grid; grid-template-columns: 1.2fr 0.9fr; gap: 22px; align-items: start; }
   @media (max-width: 820px) { .detail-grid { grid-template-columns: 1fr; } }
-  .gallery-main { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 16px; background: #e5ebf3; border: 1px solid var(--border); }
+  .gallery-main { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 16px; background: #e5ebf3; border: 1px solid var(--border); display: block; }
   .gallery-thumbs { display: flex; gap: 8px; overflow-x: auto; margin-top: 10px; }
   .gallery-thumbs img { width: 88px; height: 62px; object-fit: cover; border-radius: 10px; cursor: pointer; border: 2px solid transparent; flex-shrink: 0; }
   .gallery-thumbs img.active { border-color: var(--navy-900); }
   .info-box { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: var(--shadow-sm); }
+  .info-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .detail-fav { flex-shrink: 0; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border); background: #f8fafc; font-size: 12.5px; font-weight: 800; color: var(--navy-900); cursor: pointer; white-space: nowrap; }
+  .detail-fav.on { background: var(--gold-400); border-color: var(--gold-400); color: var(--navy-950); }
   .info-box h1 { margin: 8px 0 10px; font-size: 22px; line-height: 1.35; }
   .info-price { font-size: 28px; font-weight: 900; color: var(--navy-900); margin-bottom: 16px; }
   .spec-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 18px; }
   .spec-table th, .spec-table td { border-top: 1px solid var(--border); padding: 10px 6px; text-align: left; }
   .spec-table th { color: var(--muted); width: 96px; font-weight: 600; }
   .spec-desc { background: #f8fafc; border-radius: 12px; padding: 14px; font-size: 14px; line-height: 1.6; white-space: pre-line; margin-bottom: 18px; }
+  .detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .detail-actions .cta-btn { flex: 1 1 120px; }
+  .detail-msg { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 28px 22px; box-shadow: var(--shadow-sm); text-align: center; }
+  .detail-msg h2 { margin: 0 0 8px; font-size: 20px; }
+  .detail-msg p { margin: 0 0 16px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+  .detail-msg .detail-actions { justify-content: center; }
+  .detail-msg .cta-btn { flex: 0 0 auto; color: var(--navy-900); border-color: var(--border); background: #f8fafc; }
+  .detail-msg .cta-btn.primary { background: var(--gold-400); border-color: var(--gold-400); color: var(--navy-950); }
+  .detail-footer { margin-top: 30px; }
 </style>
 </head>
 <body>
@@ -39,7 +71,44 @@
 
 <main class="detail-wrap">
   <a class="back-link" href="index.html">← 전체 매물 목록으로</a>
-  <div id="detailContent">불러오는 중...</div>
+  <div id="detailContent">
+    <div class="detail-grid" aria-hidden="true">
+      <div class="sk-img" style="aspect-ratio:16/10;border-radius:16px;"></div>
+      <div class="info-box">
+        <div class="sk-line w40"></div>
+        <div class="sk-line w85 tall" style="margin-top:10px;"></div>
+        <div class="sk-line w50 tall"></div>
+        <div class="sk-line w70"></div>
+        <div class="sk-line w70"></div>
+        <div class="sk-line w60"></div>
+      </div>
+    </div>
+    <p class="sr-only">차량 정보를 불러오는 중입니다.</p>
+  </div>
+
+  <footer class="footer detail-footer">
+    <div class="footer-top">
+      <div>
+        <h3>특장차성지</h3>
+        <p>1톤~대형 화물차 · 특장차 정직한 매매 / 매입 / 할부 상담</p>
+        <p>직통 상담: 010-3966-7321 · 카카오톡 1:1 오픈채팅 상시 가능</p>
+      </div>
+      <div class="footer-links">
+        <a class="gold" href="tel:01039667321">☎ 전화 상담</a>
+        <a href="https://open.kakao.com/me/01039667321" target="_blank" rel="noopener">💬 카톡 상담</a>
+        <a href="https://naver.me/FDcrvTnk" target="_blank" rel="noopener">📝 맞춤 차량 요청</a>
+        <a href="index.html">매물 목록</a>
+        <a href="https://blog.naver.com/used-truck" target="_blank" rel="noopener">블로그</a>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <span>상호: 특장차성지</span>
+      <span>상담 전화: 010-3966-7321</span>
+      <a href="terms.html">이용약관</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <!-- 사업자 정보 확정 시 이 아래에 대표자명 · 사업자등록번호 · 사업장 주소 · 통신판매업 신고번호(해당 시)를 추가 -->
+    </div>
+  </footer>
 </main>
 
 <nav class="mobile-bar">
@@ -55,37 +124,149 @@ const cfg = window.TEUKJANG_CONFIG || {};
 const sb = (cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY && window.supabase)
   ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY) : null;
 const id = new URLSearchParams(location.search).get("id");
+const FAV_KEY = "teukjang_favs_v1";
+const SITE_URL = "https://xn--oj4b11jixbmzdd5l.kr/";
+const DEFAULT_IMAGE = SITE_URL + "assets/hero-og.jpg";
+const PHONE_RAW = cfg.PHONE_RAW || "01039667321";
+
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function loadFavs() {
+  try {
+    const a = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+    return Array.isArray(a) ? a.map(Number).filter(n => !isNaN(n)) : [];
+  } catch (e) { return []; }
+}
+let favIds = loadFavs();
+function saveFavs() { try { localStorage.setItem(FAV_KEY, JSON.stringify(favIds)); } catch (e) {} }
+
+function setMetaName(name, content) {
+  let el = document.querySelector(`meta[name="${name}"]`);
+  if (!el) { el = document.createElement("meta"); el.setAttribute("name", name); document.head.appendChild(el); }
+  el.setAttribute("content", content);
+}
+function setMetaProp(prop, content) {
+  let el = document.querySelector(`meta[property="${prop}"]`);
+  if (!el) { el = document.createElement("meta"); el.setAttribute("property", prop); document.head.appendChild(el); }
+  el.setAttribute("content", content);
+}
+function setCanonical(href) {
+  let el = document.querySelector('link[rel="canonical"]');
+  if (!el) { el = document.createElement("link"); el.setAttribute("rel", "canonical"); document.head.appendChild(el); }
+  el.setAttribute("href", href);
+}
+function applyVehicleMeta(v, photos) {
+  const pageUrl = `${SITE_URL}detail.html?id=${encodeURIComponent(v.id)}`;
+  const price = Number(v.price).toLocaleString("ko-KR");
+  const desc = `${v.title} · ${v.year}년형 · ${Number(v.mileage).toLocaleString("ko-KR")}km · ${price}만원 | ${v.category} ${v.tonnage} · ${v.region} 실매물. 전화·카톡으로 바로 문의하세요. 010-3966-7321`;
+  const img = (photos && photos[0]) ? photos[0] : DEFAULT_IMAGE;
+  document.title = `${v.title} | 특장차성지`;
+  setMetaName("description", desc);
+  setMetaProp("og:title", `${v.title} | 특장차성지`);
+  setMetaProp("og:description", desc);
+  setMetaProp("og:url", pageUrl);
+  setMetaProp("og:image", img);
+  setMetaProp("og:type", "product");
+  setMetaName("twitter:title", `${v.title} | 특장차성지`);
+  setMetaName("twitter:description", desc);
+  setMetaName("twitter:image", img);
+  setCanonical(pageUrl);
+}
+
+function showMessage(title, body, extraButtons) {
+  const box = document.getElementById("detailContent");
+  box.innerHTML = `
+    <div class="detail-msg" role="alert">
+      <h2>${title}</h2>
+      <p>${body}</p>
+      <div class="detail-actions">
+        <a class="cta-btn primary" href="tel:${PHONE_RAW}">☎ 010-3966-7321</a>
+        <a class="cta-btn" href="https://open.kakao.com/me/01039667321" target="_blank" rel="noopener">💬 카톡 문의</a>
+        <a class="cta-btn" href="index.html">전체 매물 보기</a>
+        ${extraButtons || ""}
+      </div>
+    </div>`;
+}
 
 async function init() {
-  const box = document.getElementById("detailContent");
-  if (!sb || !id) { box.innerHTML = "<p>차량 정보를 찾을 수 없습니다.</p>"; return; }
-  const { data: v } = await sb.from("vehicles").select("*").eq("id", id).single();
-  if (!v) { box.innerHTML = "<p>해당 매물이 존재하지 않거나 삭제되었습니다.</p>"; return; }
-  document.title = `${v.title} | 특장차성지`;
+  if (!id) {
+    showMessage("매물 번호가 없습니다.", "전체 매물 목록에서 원하시는 차량을 선택해 주세요.");
+    return;
+  }
+  if (!sb) {
+    showMessage("잠시 매물 정보를 불러오지 못했습니다.", "전화·카톡으로 문의해 주세요. 실매물을 바로 안내해 드립니다.");
+    return;
+  }
+  let v = null, error = null;
+  try {
+    const res = await sb.from("vehicles").select("*").eq("id", id).maybeSingle();
+    v = res.data; error = res.error;
+  } catch (err) {
+    error = err;
+  }
+  if (error) {
+    console.error("매물 정보를 불러오지 못했습니다:", error);
+    const notFoundCode = error.code === "22P02" || error.code === "PGRST116";
+    if (notFoundCode) {
+      showMessage("해당 매물이 존재하지 않거나 삭제되었습니다.", "다른 실매물을 확인하시거나 원하시는 조건을 알려주시면 찾아드립니다.");
+    } else {
+      showMessage("잠시 매물 정보를 불러오지 못했습니다.", "전화·카톡으로 문의해 주세요. 실매물을 바로 안내해 드립니다.<br>잠시 후 다시 시도해도 같은 경우에는 010-3966-7321로 연락 주세요.");
+    }
+    return;
+  }
+  if (!v) {
+    showMessage("해당 매물이 존재하지 않거나 삭제되었습니다.", "다른 실매물을 확인하시거나 원하시는 조건을 알려주시면 찾아드립니다.");
+    return;
+  }
+
   const photos = Array.isArray(v.photos) ? v.photos : [];
+  applyVehicleMeta(v, photos);
+  const isFav = favIds.includes(Number(v.id));
+  const smsBody = encodeURIComponent(`[특장차성지] 매물번호 ${v.code} ${v.title} 문의드립니다.`);
+  const box = document.getElementById("detailContent");
   box.innerHTML = `
     <div class="detail-grid">
       <div>
-        <img id="mainPhoto" class="gallery-main" src="${photos[0] || "assets/hero.png"}" alt="${v.title}">
-        ${photos.length > 1 ? `<div class="gallery-thumbs">${photos.map((p, i) => `<img src="${p}" class="${i===0?"active":""}" onclick="pickPhoto('${p}', this)">`).join("")}</div>` : ""}
+        <img id="mainPhoto" class="gallery-main" src="${esc(photos[0] || "assets/hero-og.jpg")}" alt="${esc(v.title)}">
+        ${photos.length > 1 ? `<div class="gallery-thumbs">${photos.map((p, i) => `<img src="${esc(p)}" alt="${esc(v.title)} 사진 ${i + 1}" class="${i === 0 ? "active" : ""}" onclick="pickPhoto('${esc(p).replace(/'/g, "\\'")}', this)">`).join("")}</div>` : ""}
       </div>
       <div class="info-box">
-        <div class="card-meta">매물번호 ${v.code} · ${v.region} · ${v.status}</div>
-        <h1>${v.title}</h1>
+        <div class="info-top">
+          <div class="card-meta">매물번호 ${esc(v.code)} · ${esc(v.region)} · ${esc(v.status)}</div>
+          <button class="detail-fav ${isFav ? "on" : ""}" id="detailFavBtn" type="button" aria-pressed="${isFav}">${isFav ? "♥ 찜한 매물" : "♡ 찜하기"}</button>
+        </div>
+        <h1>${esc(v.title)}</h1>
         <div class="info-price">${Number(v.price).toLocaleString("ko-KR")}만원</div>
         <table class="spec-table">
-          <tr><th>차종 / 톤수</th><td>${v.category} · ${v.tonnage}</td></tr>
-          <tr><th>연식</th><td>${v.year}년형</td></tr>
+          <tr><th>차종 / 톤수</th><td>${esc(v.category)} · ${esc(v.tonnage)}</td></tr>
+          <tr><th>연식</th><td>${esc(v.year)}년형</td></tr>
           <tr><th>주행거리</th><td>${Number(v.mileage).toLocaleString("ko-KR")}km</td></tr>
-          <tr><th>변속기</th><td>${v.transmission}</td></tr>
+          <tr><th>변속기</th><td>${esc(v.transmission)}</td></tr>
+          <tr><th>차량 위치</th><td>${esc(v.region)}</td></tr>
         </table>
-        <div class="spec-desc">${v.spec || "상세 제원 및 실매물 위치는 전화 또는 카카오톡으로 바로 안내해 드립니다."}</div>
-        <div style="display:flex;gap:8px;">
-          <a class="cta-btn primary" style="flex:1;" href="tel:01039667321">☎ 전화 상담</a>
-          <a class="cta-btn" style="flex:1;background:#0c1d30;border-color:#0c1d30;" href="https://open.kakao.com/me/01039667321" target="_blank" rel="noopener">💬 카톡 문의</a>
+        <div class="spec-desc">${esc(v.spec || "상세 제원 및 실매물 위치는 전화 또는 카카오톡으로 바로 안내해 드립니다.")}</div>
+        <div class="detail-actions">
+          <a class="cta-btn primary" href="tel:${PHONE_RAW}">☎ 전화 상담</a>
+          <a class="cta-btn" style="background:#0c1d30;border-color:#0c1d30;" href="https://open.kakao.com/me/01039667321" target="_blank" rel="noopener">💬 카톡 문의</a>
+          <a class="cta-btn" style="color:var(--navy-900);background:#f8fafc;" href="sms:${PHONE_RAW}?body=${smsBody}">✉ 문자 문의</a>
         </div>
       </div>
     </div>`;
+
+  const favBtn = document.getElementById("detailFavBtn");
+  favBtn.onclick = () => {
+    const numId = Number(v.id);
+    if (favIds.includes(numId)) favIds = favIds.filter(x => x !== numId);
+    else favIds.push(numId);
+    saveFavs();
+    const on = favIds.includes(numId);
+    favBtn.classList.toggle("on", on);
+    favBtn.setAttribute("aria-pressed", String(on));
+    favBtn.textContent = on ? "♥ 찜한 매물" : "♡ 찜하기";
+  };
 }
 function pickPhoto(url, el) {
   document.getElementById("mainPhoto").src = url;

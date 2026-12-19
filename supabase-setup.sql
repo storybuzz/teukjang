@@ -17,11 +17,19 @@ create table if not exists public.vehicles (
   created_at timestamptz not null default now()
 );
 
+-- 테이블 권한 (RLS 정책만으로는 부족하고 GRANT가 반드시 있어야 함)
+-- 401 permission denied for table vehicles (42501) 오류의 원인
+grant usage on schema public to anon, authenticated;
+grant select on table public.vehicles to anon, authenticated;
+grant insert, update, delete on table public.vehicles to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+
 alter table public.vehicles enable row level security;
 
 drop policy if exists "Public read vehicles" on public.vehicles;
 create policy "Public read vehicles"
   on public.vehicles for select
+  to anon, authenticated
   using (true);
 
 drop policy if exists "Authenticated insert vehicles" on public.vehicles;
