@@ -90,15 +90,6 @@
   </div>
 
   <div id="dashView" style="display:none;">
-    <section class="admin-panel" id="visitPanel">
-      <div class="admin-head" style="margin-bottom:10px;">
-        <h2 style="margin:0;font-size:19px;">방문자 통계</h2>
-        <button type="button" id="visitRefreshBtn" style="padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:#f8fafc;font-weight:700;cursor:pointer;">새로고침</button>
-      </div>
-      <p class="visit-note">• <b>실방문자(UV)</b>는 같은 날 같은 IP에서 여러 번 들어와도 1명으로 셉니다. <b>조회수(PV)</b>는 화면이 열릴 때마다 셉니다.<br>• 원본 IP는 저장하지 않고 마지막 자리만 가린 형태(예: 211.234.56.***)로 보여주며, 같은 방문자는 뒤 8자리 ID(#)로 구분합니다.<br>• 검색봇·미리보기 크롤러와 이 관리자 페이지는 집계하지 않습니다.</p>
-      <div id="visitBody"><p style="color:var(--muted);font-size:13.5px;margin:0;">불러오는 중...</p></div>
-    </section>
-
     <section class="admin-panel">
       <div class="admin-head">
         <h2 id="formTitle" style="margin:0;font-size:19px;">새 매물 등록</h2>
@@ -150,6 +141,15 @@
     <section class="admin-panel">
       <h2 style="margin:0 0 12px;font-size:19px;">등록된 매물 목록</h2>
       <div id="adminList">불러오는 중...</div>
+    </section>
+
+    <section class="admin-panel" id="visitPanel">
+      <div class="admin-head" style="margin-bottom:10px;">
+        <h2 style="margin:0;font-size:19px;">방문자 통계</h2>
+        <button type="button" id="visitRefreshBtn" style="padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:#f8fafc;font-weight:700;cursor:pointer;">새로고침</button>
+      </div>
+      <p class="visit-note">• <b>실방문자(UV)</b>는 같은 날 같은 IP에서 여러 번 들어와도 1명으로 셉니다. <b>조회수(PV)</b>는 화면이 열릴 때마다 셉니다.<br>• 원본 IP는 저장하지 않고 마지막 자리만 가린 형태(예: 211.234.56.***)로 보여주며, 같은 방문자는 뒤 8자리 ID(#)로 구분합니다.<br>• 검색봇·미리보기 크롤러와 이 관리자 페이지는 집계하지 않습니다.</p>
+      <div id="visitBody"><p style="color:var(--muted);font-size:13.5px;margin:0;">불러오는 중...</p></div>
     </section>
   </div>
 </main>
