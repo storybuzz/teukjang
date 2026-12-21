@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /supabase-visits.sql
 
 Sitemap: https://xn--oj4b11jixbmzdd5l.kr/sitemap.xml

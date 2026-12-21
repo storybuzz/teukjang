@@ -194,12 +194,14 @@
 
   <div class="sec-head" style="margin-top: 8px;">
     <div>
-      <h2>실시간 특장차 매물 <span id="countNum" style="color:#15304d;">…</span><span id="countUnit" style="display:none;">대</span></h2>
+      <h2>실시간 특장차 매물 <span id="countNum" style="color:#15304d;">0</span><span id="countUnit">대</span></h2>
       <p>차량을 누르면 상세 제원과 사진 페이지로 이동합니다.</p>
     </div>
   </div>
 
-  <div id="listingArea" aria-live="polite"></div>
+  <div id="listingArea" aria-live="polite">
+    <p class="sr-only">실시간 특장차 매물을 불러오는 중입니다. 전화 010-3966-7321 또는 카톡으로 문의하시면 전국 실매물을 바로 안내해 드립니다.</p>
+  </div>
 
   <section class="early-scrap" id="early-scrap" aria-labelledby="earlyScrapTitle">
     <div class="es-head">
@@ -738,13 +740,13 @@ function renderList() {
   if (countUnit) countUnit.style.display = listingState === "ready" ? "" : "none";
 
   if (listingState === "loading") {
-    countEl.textContent = "…";
+    countEl.textContent = "확인 중";
     area.innerHTML = skeletonCards();
     return;
   }
 
   if (listingState === "error") {
-    countEl.textContent = "";
+    countEl.textContent = "전화 문의";
     area.innerHTML = `
       <div class="concierge-box error" role="alert">
         <div>
