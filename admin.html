@@ -30,6 +30,32 @@
   .v-row-btns button { min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border); background: #f8fafc; font-weight: 700; font-size: 12.5px; cursor: pointer; }
   .v-row-btns button.del { color: var(--danger); }
   .msg { margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--navy-800); }
+  /* 방문자 통계 */
+  .visit-note { font-size: 12.5px; color: var(--muted); line-height: 1.6; margin: 0 0 14px; }
+  .vstat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 6px; }
+  @media (max-width: 720px) { .vstat-grid { grid-template-columns: repeat(2, 1fr); } }
+  .vstat { border: 1px solid var(--border); border-radius: 14px; padding: 14px 14px 12px; background: #f8fafc; min-width: 0; }
+  .vstat-label { font-size: 12.5px; font-weight: 800; color: var(--muted); margin-bottom: 6px; }
+  .vstat-main { font-size: 26px; font-weight: 900; color: var(--navy-900); line-height: 1.1; }
+  .vstat-main small { font-size: 12px; font-weight: 700; color: var(--muted); margin-left: 2px; }
+  .vstat-sub { font-size: 12px; color: var(--navy-800); margin-top: 7px; font-weight: 800; }
+  .vstat-sub span { color: var(--muted); font-weight: 600; }
+  .visit-h3 { font-size: 15px; font-weight: 800; margin: 22px 0 10px; color: var(--navy-900); }
+  .visit-chart { display: flex; align-items: flex-end; gap: 8px; padding: 8px 4px 0; border-bottom: 1px solid var(--border); }
+  .vbar { flex: 1; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+  .vbar-pv { font-size: 11px; font-weight: 800; color: var(--navy-800); margin-bottom: 3px; min-height: 14px; }
+  .vbar-fill { width: 100%; max-width: 44px; background: linear-gradient(180deg, var(--gold-500), var(--navy-800)); border-radius: 6px 6px 0 0; }
+  .vbar-uv { font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 5px; text-align: center; line-height: 1.35; white-space: nowrap; }
+  .visit-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+  table.vtable { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px; }
+  table.vtable th { text-align: left; padding: 9px 10px; background: #f1f5f9; font-size: 12px; color: var(--navy-800); white-space: nowrap; }
+  table.vtable td { padding: 9px 10px; border-top: 1px solid var(--border); vertical-align: top; }
+  table.vtable td.num, table.vtable th.num { text-align: right; white-space: nowrap; }
+  .vtag { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+  .vtag.new { background: #e0f2fe; color: #075985; }
+  .vtag.again { background: #f1f5f9; color: #475569; }
+  .vpath { font-weight: 700; word-break: break-all; }
+  .vtitle { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -64,6 +90,15 @@
   </div>
 
   <div id="dashView" style="display:none;">
+    <section class="admin-panel" id="visitPanel">
+      <div class="admin-head" style="margin-bottom:10px;">
+        <h2 style="margin:0;font-size:19px;">방문자 통계</h2>
+        <button type="button" id="visitRefreshBtn" style="padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:#f8fafc;font-weight:700;cursor:pointer;">새로고침</button>
+      </div>
+      <p class="visit-note">• <b>실방문자(UV)</b>는 같은 날 같은 IP에서 여러 번 들어와도 1명으로 셉니다. <b>조회수(PV)</b>는 화면이 열릴 때마다 셉니다.<br>• 원본 IP는 저장하지 않고 마지막 자리만 가린 형태(예: 211.234.56.***)로 보여주며, 같은 방문자는 뒤 8자리 ID(#)로 구분합니다.<br>• 검색봇·미리보기 크롤러와 이 관리자 페이지는 집계하지 않습니다.</p>
+      <div id="visitBody"><p style="color:var(--muted);font-size:13.5px;margin:0;">불러오는 중...</p></div>
+    </section>
+
     <section class="admin-panel">
       <div class="admin-head">
         <h2 id="formTitle" style="margin:0;font-size:19px;">새 매물 등록</h2>
@@ -138,7 +173,7 @@ async function checkSession() {
   document.getElementById("loginView").style.display = logged ? "none" : "block";
   document.getElementById("dashView").style.display = logged ? "block" : "none";
   document.getElementById("logoutBtn").style.display = logged ? "inline-flex" : "none";
-  if (logged) loadAdminList();
+  if (logged) { loadAdminList(); loadVisitStats(); }
 }
 
 document.getElementById("loginForm").onsubmit = async (e) => {
@@ -272,6 +307,66 @@ async function delVehicle(id) {
   await sb.from("vehicles").delete().eq("id", id);
   loadAdminList();
 }
+
+/* ---------- 방문자 통계 ---------- */
+function escHtml(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+function fmtKst(iso) {
+  try {
+    return new Date(iso).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false });
+  } catch (e) { return escHtml(iso || ""); }
+}
+function visitStatCard(label, s) {
+  s = s || { pv: 0, uv: 0 };
+  return `<div class="vstat"><div class="vstat-label">${label}</div>` +
+    `<div class="vstat-main">${Number(s.uv || 0).toLocaleString("ko-KR")}<small>명</small></div>` +
+    `<div class="vstat-sub">실방문자(UV) <span>· 조회수(PV) ${Number(s.pv || 0).toLocaleString("ko-KR")}회</span></div></div>`;
+}
+async function loadVisitStats() {
+  const box = document.getElementById("visitBody");
+  if (!box || !sb) return;
+  box.innerHTML = "<p style='color:var(--muted);font-size:13.5px;margin:0;'>불러오는 중...</p>";
+  const { data, error } = await sb.rpc("admin_visit_stats", { p_days: 7, p_recent: 50 });
+  if (error || !data || !data.ok) {
+    const missing = error && (error.code === "PGRST202" || error.code === "42883" || /could not find the function|find the function/i.test(error.message || ""));
+    box.innerHTML = `<p style="color:var(--muted);font-size:13.5px;margin:0;">${missing ? "방문자 통계 기능이 아직 데이터베이스에 적용되지 않았습니다. (supabase-visits.sql 실행 필요)" : "방문 통계를 불러오지 못했습니다: " + escHtml((error && error.message) || "알 수 없는 오류")}</p>`;
+    return;
+  }
+  const daily = Array.isArray(data.daily) ? data.daily : [];
+  const maxPv = Math.max(1, ...daily.map(d => Number(d.pv) || 0));
+  const chart = daily.map(d => {
+    const pv = Number(d.pv) || 0, uv = Number(d.uv) || 0;
+    const dt = String(d.date || "");
+    const md = dt.length >= 10 ? dt.slice(5, 7).replace(/^0/, "") + "/" + dt.slice(8, 10) : dt;
+    const px = pv ? Math.max(4, Math.round((pv / maxPv) * 110)) : 0;
+    return `<div class="vbar" title="${escHtml(dt)} · 조회 ${pv} · 실방문자 ${uv}">` +
+      `<div class="vbar-pv">${pv ? pv : ""}</div>` +
+      `<div class="vbar-fill" style="height:${px}px"></div>` +
+      `<div class="vbar-uv">${escHtml(md)}<br>${uv}명</div></div>`;
+  }).join("");
+  const top = Array.isArray(data.top_pages) ? data.top_pages : [];
+  const topRows = top.length ? top.map(p => `<tr><td class="vpath">${escHtml(p.page_path)}</td><td class="num">${Number(p.pv || 0).toLocaleString("ko-KR")}</td><td class="num">${Number(p.uv || 0).toLocaleString("ko-KR")}</td></tr>`).join("")
+    : `<tr><td colspan="3" style="color:var(--muted);">아직 기록된 방문이 없습니다.</td></tr>`;
+  const recent = Array.isArray(data.recent) ? data.recent : [];
+  const recentRows = recent.length ? recent.map(v => `<tr>` +
+      `<td style="white-space:nowrap;">${escHtml(fmtKst(v.created_at))}</td>` +
+      `<td><div class="vpath">${escHtml(v.page_path)}</div><div class="vtitle">${escHtml(v.page_title || "")}</div></td>` +
+      `<td>${escHtml(v.referrer_host || "직접 방문")}</td>` +
+      `<td style="white-space:nowrap;">${escHtml(v.device || "")}</td>` +
+      `<td style="white-space:nowrap;">${escHtml(v.ip_masked || "")}<div class="vtitle">#${escHtml(v.visitor_id || "")}</div></td>` +
+      `<td><span class="vtag ${v.is_new_visitor ? "new" : "again"}">${v.is_new_visitor ? "신규" : "재방문"}</span></td>` +
+    `</tr>`).join("") : `<tr><td colspan="6" style="color:var(--muted);">아직 기록된 방문이 없습니다.</td></tr>`;
+  box.innerHTML =
+    `<div class="vstat-grid">${visitStatCard("오늘", data.today)}${visitStatCard("어제", data.yesterday)}${visitStatCard("최근 7일", data.week)}${visitStatCard("누적", data.total)}</div>` +
+    `<div class="visit-h3">최근 7일 일별 추이</div><div class="visit-chart">${chart}</div>` +
+    `<div class="visit-h3">인기 페이지 TOP ${top.length}</div>` +
+    `<div class="visit-table-wrap"><table class="vtable"><thead><tr><th>페이지</th><th class="num">조회수(PV)</th><th class="num">실방문자(UV)</th></tr></thead><tbody>${topRows}</tbody></table></div>` +
+    `<div class="visit-h3">최근 방문 기록 (최근 ${recent.length}건)</div>` +
+    `<div class="visit-table-wrap"><table class="vtable"><thead><tr><th>시간(KST)</th><th>페이지</th><th>유입경로</th><th>기기</th><th>IP(마스킹)</th><th>구분</th></tr></thead><tbody>${recentRows}</tbody></table></div>`;
+}
+const visitRefreshBtn = document.getElementById("visitRefreshBtn");
+if (visitRefreshBtn) visitRefreshBtn.onclick = () => loadVisitStats();
 
 checkSession();
 </script>
