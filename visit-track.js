@@ -1,7 +1,9 @@
 /* 특장차성지 방문 통계 수집 스크립트
  * - 공개 페이지가 열릴 때 1회 Supabase RPC(record_visit)로 방문 사실만 기록합니다.
  * - 서버(DB 함수)가 클라이언트 IP(헤더)를 읽어 마스킹 IP + 단방향 해시만 저장합니다.
- * - 관리자 페이지(admin.html)는 어떤 경우에도 집계하지 않습니다. */
+ * - 관리자 페이지(admin.html)는 어떤 경우에도 집계하지 않습니다.
+ * - 자체 점검·테스트 방문은 URL에 ?notrack=1 을 붙여 제외합니다. (?notrack=0 으로 해제)
+ * - 자동화 브라우저(navigator.webdriver === true)는 집계하지 않습니다. */
 (function () {
   "use strict";
   if (window.__tjVisitTracked) return;
@@ -11,6 +13,24 @@
 
   var path = location.pathname || "/";
   if (/(^|\/)admin(\.html)?$/i.test(path)) return;
+
+  // 자체 점검/테스트 방문 제외: ?notrack=1 설정, ?notrack=0 해제
+  try {
+    var qs = new URLSearchParams(location.search || "");
+    var nt = qs.get("notrack");
+    if (nt === "1") {
+      try { localStorage.setItem("teukjang_notrack", "1"); } catch (e) {}
+      return;
+    }
+    if (nt === "0") {
+      try { localStorage.removeItem("teukjang_notrack"); } catch (e) {}
+    }
+    if (localStorage.getItem("teukjang_notrack") === "1") return;
+  } catch (e) {}
+
+  // 자동화 브라우저(웹드라이버) 제외
+  if (navigator.webdriver === true) return;
+
   window.__tjVisitTracked = true;
 
   // 경로 정규화: /index.html → /, /guide/index.html → /guide/

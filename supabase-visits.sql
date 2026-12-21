@@ -94,8 +94,8 @@ begin
   h := coalesce(nullif(current_setting('request.headers', true), ''), '{}')::jsonb;
   ua := coalesce(h->>'user-agent', '');
 
-  -- 검색봇·미리보기 크롤러 제외
-  if ua = '' or ua ~* '(bot/|crawler|spider|slurp|yeti|naverbot|daumoa|daum/|bingpreview|facebookexternalhit|kakaotalk-scrap|telegrambot|whatsapp|headlesschrome|lighthouse|pagespeed|python-requests|curl/|wget/)' then
+  -- 검색봇·미리보기 크롤러·자동화 도구 제외 (UA 기준, 대소문자 무시)
+  if ua = '' or ua ~* '(googlebot|google-inspectiontool|googleother|google-extended|adsbot-google|mediapartners-google|storebot-google|bingbot|bingpreview|msnbot|slurp|duckduckbot|yandexbot|baiduspider|yeti|daumoa|daum/|naverbot|kakaotalk-scrap|telegrambot|facebookexternalhit|meta-externalagent|twitterbot|slackbot|linkedinbot|whatsapp|applebot|semrushbot|ahrefsbot|mj12bot|dotbot|bytespider|gptbot|claudebot|anthropic|ccbot|perplexitybot|headlesschrome|lighthouse|pagespeed|phantomjs|selenium|puppeteer|playwright|curl/|wget/|python-requests|python-urllib|go-http-client|httpclient|bot/|crawler|spider|scraper|uptime|monitor|pingdom|statuscake)' then
     return jsonb_build_object('ok', false, 'reason', 'bot');
   end if;
 
@@ -132,6 +132,11 @@ begin
   if ip = '' then ip := btrim(coalesce(h->>'x-real-ip', '')); end if;
   if ip = '' then ip := 'unknown'; end if;
   ip := left(ip, 64);
+
+  -- Google 크롤러 IP 대역 차단 (66.249.0.0/16 — 66.249.64.0/19 포함)
+  if ip ~ '(^|[^0-9.])66\.249\.' or xff ~ '(^|[^0-9.])66\.249\.' or public.mask_ip(ip) like '66.249.%' then
+    return jsonb_build_object('ok', false, 'reason', 'bot');
+  end if;
 
   select salt into v_salt from public.visit_salt where id = 1;
   if v_salt is null then
