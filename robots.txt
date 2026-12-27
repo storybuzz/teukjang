@@ -2,35 +2,42 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /supabase-visits.sql
+Disallow: /supabase-build-quotes.sql
 
 User-agent: GPTBot
 Allow: /
 Disallow: /admin.html
 Disallow: /supabase-visits.sql
+Disallow: /supabase-build-quotes.sql
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /admin.html
 Disallow: /supabase-visits.sql
+Disallow: /supabase-build-quotes.sql
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /admin.html
 Disallow: /supabase-visits.sql
+Disallow: /supabase-build-quotes.sql
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /admin.html
 Disallow: /supabase-visits.sql
+Disallow: /supabase-build-quotes.sql
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /admin.html
 Disallow: /supabase-visits.sql
+Disallow: /supabase-build-quotes.sql
 
 User-agent: Bingbot
 Allow: /
 Disallow: /admin.html
 Disallow: /supabase-visits.sql
+Disallow: /supabase-build-quotes.sql
 
 Sitemap: https://xn--oj4b11jixbmzdd5l.kr/sitemap.xml
