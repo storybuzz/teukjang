@@ -1,0 +1,78 @@
+/* =========================================================
+   특장차성지.kr — 화이트 + 딥 블루 테마 (비교용)
+   index.html?theme=blue 로 켜거나, <link rel="stylesheet" href="styles-theme-blue.css">를
+   styles.css 뒤에 추가하면 적용된다. 레이아웃·마크업은 그대로 두고 CSS 변수만 교체한다.
+   순백 #ffffff + 라이트 그레이 #f4f6f9 + 딥 블루 #1246a0 / 다크 블루 #0b2d6b + 먹색 #111827
+   그라데이션 없음 · 각진 B2B 톤
+   ========================================================= */
+:root {
+  --rd-ink: #0b2d6b;
+  --rd-ink-2: #0b2d6b;
+  --rd-text: #111827;
+  --rd-text-2: #1f2937;
+  --rd-muted: #475467;
+  --rd-muted-2: #667085;
+  --rd-bg: #f4f6f9;
+  --rd-bg-2: #f8fafc;
+  --rd-surface: #ffffff;
+  --rd-line: #d0d5dd;
+  --rd-line-2: #e4e7ec;
+  --rd-line-3: #c3cbd6;
+  --rd-accent: #1246a0;
+  --rd-accent-hover: #0e3780;
+  --rd-accent-soft: #eef3fb;
+  --rd-accent-line: #a9c0e6;
+  --rd-accent-text: #1246a0;
+  --rd-active-bg: #1246a0;
+  --rd-active-fg: #ffffff;
+  --rd-active-shadow: #0b2d6b;
+  --rd-btn-line: #98a2b3;
+
+  --rd-util-bg: #0b2d6b;
+  --rd-util-text: #dbe7ff;
+  --rd-util-strong: #ffffff;
+
+  --rd-topbar-bg: #ffffff;
+  --rd-topbar-border: #d0d5dd;
+  --rd-topbar-text: #111827;
+  --rd-topbar-muted: #344054;
+  --rd-topbar-hover: #1246a0;
+  --rd-topbar-btn-border: #98a2b3;
+  --rd-topbar-btn-text: #1d2939;
+
+  --rd-brand-mark-bg: #1246a0;
+  --rd-brand-mark-fg: #ffffff;
+  --rd-brand-name: #111827;
+  --rd-brand-accent: #1246a0;
+
+  --rd-footer-bg: #0b2d6b;
+  --rd-footer-text: #dbe7ff;
+  --rd-footer-muted: #a8c0ea;
+  --rd-footer-line: #1e4690;
+  --rd-footer-strong: #ffffff;
+  --rd-footer-link-border: #3a66b8;
+
+  --rd-hero-bg: #ffffff;
+  --rd-hero-rule: #d0d5dd;
+  --rd-hero-text: #111827;
+  --rd-hero-lead: #344054;
+  --rd-hero-muted: #667085;
+  --rd-hero-line: #d0d5dd;
+  --rd-hero-field-bg: #ffffff;
+  --rd-hero-field-border: #c3cbd6;
+  --rd-hero-chip-border: #c3cbd6;
+  --rd-hero-chip-text: #344054;
+  --rd-hero-btn-border: #98a2b3;
+
+  --rd-panel-bg: #0b2d6b;
+  --rd-panel-line: #24509e;
+  --rd-panel-muted: #b9cdf2;
+  --rd-panel-hover: #164093;
+  --rd-panel-accent: #9fc0ff;
+
+  --rd-band-bg: #0b2d6b;
+  --rd-band-line: #24509e;
+  --rd-band-muted: #c7d7f5;
+  --rd-band-accent: #9fc0ff;
+  --rd-band-hot-bg: #164093;
+}
